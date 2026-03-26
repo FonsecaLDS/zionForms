@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sports Mate – Formulário do Cliente</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #00E676;
+    --dark: #0A0F0D;
+    --card: #111A14;
+    --border: #1E2E22;
+    --text: #D4EDD9;
+    --muted: #5A7A62;
+    --accent: #00E676;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, #0d1f10 0%, #0A0F0D 60%);
+    border-bottom: 1px solid var(--border);
+    padding: 56px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,230,118,0.07) 0%, transparent 70%);
+    top: -200px; left: 50%; transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(0,230,118,0.12);
+    border: 1px solid rgba(0,230,118,0.3);
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 8vw, 72px);
+    letter-spacing: 2px;
+    line-height: 1;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--green); }
+  .hero p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    max-width: 680px;
+    margin: 36px auto 0;
+    padding: 0 24px;
+  }
+  .progress-bar-bg {
+    background: var(--border);
+    border-radius: 100px;
+    height: 4px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 100px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* SECTIONS */
+  .container { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+
+  .section {
+    margin-top: 40px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.5s forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section-number {
+    width: 32px; height: 32px;
+    background: rgba(0,230,118,0.12);
+    border: 1px solid rgba(0,230,118,0.3);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s;
+  }
+  .card:focus-within {
+    border-color: rgba(0,230,118,0.4);
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  label .required { color: var(--green); margin-left: 3px; }
+  .hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  textarea,
+  select {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 12px 14px;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-appearance: none;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--green);
+    background: rgba(0,230,118,0.04);
+  }
+  textarea { resize: vertical; min-height: 90px; }
+  select option { background: #111A14; }
+
+  /* RADIO / CHECK GROUPS */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .options-grid.cols-1 { grid-template-columns: 1fr; }
+
+  .opt-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: border-color 0.2s, background 0.2s;
+    user-select: none;
+  }
+  .opt-label:hover { border-color: rgba(0,230,118,0.3); }
+  .opt-label input { display: none; }
+  .opt-label.selected {
+    border-color: var(--green);
+    background: rgba(0,230,118,0.08);
+    color: #fff;
+  }
+  .opt-dot {
+    width: 16px; height: 16px;
+    border: 2px solid var(--muted);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.2s;
+  }
+  .opt-label.selected .opt-dot {
+    border-color: var(--green);
+    background: var(--green);
+  }
+  .opt-dot::after {
+    content: '';
+    width: 6px; height: 6px;
+    background: #0A0F0D;
+    border-radius: 50%;
+    display: none;
+  }
+  .opt-label.selected .opt-dot::after { display: block; }
+
+  /* checkbox variant */
+  .opt-check {
+    width: 16px; height: 16px;
+    border: 2px solid var(--muted);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.2s, background 0.2s;
+    font-size: 10px;
+  }
+  .opt-label.selected .opt-check {
+    border-color: var(--green);
+    background: var(--green);
+    color: #0A0F0D;
+  }
+
+  /* SUBMIT */
+  .submit-wrap { margin-top: 48px; text-align: center; }
+  .btn-submit {
+    background: var(--green);
+    color: #0A0F0D;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    padding: 16px 48px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 0 0 rgba(0,230,118,0);
+  }
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,230,118,0.25);
+  }
+  .btn-submit:active { transform: translateY(0); }
+
+  /* SUCCESS */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 80px 24px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .success-screen.visible { display: block; }
+  .success-icon {
+    width: 72px; height: 72px;
+    background: rgba(0,230,118,0.12);
+    border: 2px solid var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 24px;
+    animation: popIn 0.4s ease;
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    80% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .success-screen h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 1px;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .success-screen p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 8px 0 16px;
+  }
+
+  @media (max-width: 480px) {
+    .options-grid { grid-template-columns: 1fr; }
+  }
+
+  /* stagger sections */
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.15s; }
+  .section:nth-child(4) { animation-delay: 0.2s; }
+  .section:nth-child(5) { animation-delay: 0.25s; }
+  .section:nth-child(6) { animation-delay: 0.3s; }
+  .section:nth-child(7) { animation-delay: 0.35s; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">Zion Development</div>
+  <h1>⚽ Sports <span>Mate</span></h1>
+  <p>Preencha as informações abaixo para alinharmos o desenvolvimento do seu aplicativo sem imprevistos.</p>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+  <div class="progress-label">
+    <span id="progressText">0 de 6 seções</span>
+    <span id="progressPct">0%</span>
+  </div>
+</div>
+
+<div class="container" id="formContainer">
+
+  <!-- 1. IDENTIFICAÇÃO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">1</div>
+      <div class="section-title">Identificação</div>
+    </div>
+    <div class="card">
+      <label>Nome completo <span class="required">*</span></label>
+      <input type="text" name="nome" placeholder="Seu nome" required>
+    </div>
+    <div class="card">
+      <label>E-mail <span class="required">*</span></label>
+      <input type="email" name="email" placeholder="seu@email.com" required>
+    </div>
+    <div class="card">
+      <label>WhatsApp / Telefone</label>
+      <input type="tel" name="telefone" placeholder="+55 11 99999-9999">
+    </div>
+    <div class="card">
+      <label>Empresa (se aplicável)</label>
+      <input type="text" name="empresa" placeholder="Nome da empresa">
+    </div>
+  </div>
+
+  <!-- 2. MERCADO E IDIOMA -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">2</div>
+      <div class="section-title">Mercado & Idioma</div>
+    </div>
+    <div class="card">
+      <label>Em qual país o app será lançado primeiro? <span class="required">*</span></label>
+      <p class="hint">Isso impacta formato do CEP, moeda e idioma padrão.</p>
+      <div class="options-grid">
+        <label class="opt-label" onclick="selectOpt(event,this,'mercado')">
+          <input type="radio" name="mercado" value="brasil">
+          <span class="opt-dot"></span> 🇧🇷 Brasil
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'mercado')">
+          <input type="radio" name="mercado" value="eua">
+          <span class="opt-dot"></span> 🇺🇸 Estados Unidos
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'mercado')">
+          <input type="radio" name="mercado" value="canada">
+          <span class="opt-dot"></span> 🇨🇦 Canadá
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'mercado')">
+          <input type="radio" name="mercado" value="outro">
+          <span class="opt-dot"></span> Outro
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. AUTENTICAÇÃO -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">3</div>
+      <div class="section-title">Autenticação</div>
+    </div>
+    <div class="card">
+      <label>Além do login por celular (OTP), deseja outros métodos? <span class="required">*</span></label>
+      <p class="hint">Selecione todos que desejar.</p>
+      <div class="options-grid cols-1">
+        <label class="opt-label" onclick="toggleOpt(event,this)">
+          <input type="checkbox" name="auth" value="google">
+          <span class="opt-check">✓</span> Google Sign-In
+        </label>
+        <label class="opt-label" onclick="toggleOpt(event,this)">
+          <input type="checkbox" name="auth" value="apple">
+          <span class="opt-check">✓</span> Apple Sign-In
+        </label>
+        <label class="opt-label" onclick="toggleOpt(event,this)">
+          <input type="checkbox" name="auth" value="nao">
+          <span class="opt-check">✓</span> Não, apenas celular é suficiente
+        </label>
+      </div>
+    </div>
+    <div class="card">
+      <label>Há idade mínima para criar conta?</label>
+      <div class="options-grid">
+        <label class="opt-label" onclick="selectOpt(event,this,'idade')">
+          <input type="radio" name="idade" value="nao">
+          <span class="opt-dot"></span> Não
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'idade')">
+          <input type="radio" name="idade" value="16">
+          <span class="opt-dot"></span> 16 anos
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'idade')">
+          <input type="radio" name="idade" value="18">
+          <span class="opt-dot"></span> 18 anos
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'idade')">
+          <input type="radio" name="idade" value="outro">
+          <span class="opt-dot"></span> Outro
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. JOGOS & EVENTOS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">4</div>
+      <div class="section-title">Jogos & Eventos</div>
+    </div>
+    <div class="card">
+      <label>Quem pode criar jogos e eventos? <span class="required">*</span></label>
+      <div class="options-grid cols-1">
+        <label class="opt-label" onclick="selectOpt(event,this,'criar_jogo')">
+          <input type="radio" name="criar_jogo" value="todos">
+          <span class="opt-dot"></span> Qualquer usuário
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'criar_jogo')">
+          <input type="radio" name="criar_jogo" value="pagantes">
+          <span class="opt-dot"></span> Somente membros com plano pago
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'criar_jogo')">
+          <input type="radio" name="criar_jogo" value="verificados">
+          <span class="opt-dot"></span> Somente usuários verificados
+        </label>
+      </div>
+    </div>
+    <div class="card">
+      <label>O valor (fee) do jogo funciona como…? <span class="required">*</span></label>
+      <div class="options-grid cols-1">
+        <label class="opt-label" onclick="selectOpt(event,this,'fee')">
+          <input type="radio" name="fee" value="fixo">
+          <span class="opt-dot"></span> Valor fixo definido pelo host
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'fee')">
+          <input type="radio" name="fee" value="dividido">
+          <span class="opt-dot"></span> Valor total dividido automaticamente entre jogadores
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'fee')">
+          <input type="radio" name="fee" value="gratuito">
+          <span class="opt-dot"></span> Jogos são sempre gratuitos (sem cobrança)
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. PAGAMENTOS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">5</div>
+      <div class="section-title">Pagamentos & Membership</div>
+    </div>
+    <div class="card">
+      <label>A funcionalidade "Join & Pay" deve estar no lançamento? <span class="required">*</span></label>
+      <div class="options-grid">
+        <label class="opt-label" onclick="selectOpt(event,this,'join_pay')">
+          <input type="radio" name="join_pay" value="sim">
+          <span class="opt-dot"></span> Sim, no lançamento
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'join_pay')">
+          <input type="radio" name="join_pay" value="nao">
+          <span class="opt-dot"></span> Não, versão futura
+        </label>
+      </div>
+    </div>
+    <div class="card">
+      <label>Gateway de pagamento preferido</label>
+      <p class="hint">Aplicável se "Join & Pay" for incluído.</p>
+      <div class="options-grid">
+        <label class="opt-label" onclick="selectOpt(event,this,'gateway')">
+          <input type="radio" name="gateway" value="stripe">
+          <span class="opt-dot"></span> Stripe
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'gateway')">
+          <input type="radio" name="gateway" value="mercadopago">
+          <span class="opt-dot"></span> Mercado Pago
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'gateway')">
+          <input type="radio" name="gateway" value="indefinido">
+          <span class="opt-dot"></span> Ainda não sei
+        </label>
+      </div>
+    </div>
+    <div class="card">
+      <label>O pagamento do plano de membership será feito como? <span class="required">*</span></label>
+      <div class="options-grid cols-1">
+        <label class="opt-label" onclick="selectOpt(event,this,'membership_pay')">
+          <input type="radio" name="membership_pay" value="inapp">
+          <span class="opt-dot"></span> Dentro do app (in-app purchase — Apple/Google)
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'membership_pay')">
+          <input type="radio" name="membership_pay" value="externo">
+          <span class="opt-dot"></span> Link externo (Stripe, Mercado Pago, etc.)
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'membership_pay')">
+          <input type="radio" name="membership_pay" value="indefinido">
+          <span class="opt-dot"></span> Ainda não definido
+        </label>
+      </div>
+    </div>
+    <div class="card">
+      <label>Quais funcionalidades ficam bloqueadas para usuários gratuitos?</label>
+      <p class="hint">Descreva brevemente ou deixe em branco se ainda não definido.</p>
+      <textarea name="free_limits" placeholder="Ex: usuários gratuitos não podem criar eventos, apenas participar…"></textarea>
+    </div>
+  </div>
+
+  <!-- 6. CONTEÚDO & CHAT -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">6</div>
+      <div class="section-title">Conteúdo & Chat</div>
+    </div>
+    <div class="card">
+      <label>O "Player of the Month" será definido como? <span class="required">*</span></label>
+      <div class="options-grid cols-1">
+        <label class="opt-label" onclick="selectOpt(event,this,'player_month')">
+          <input type="radio" name="player_month" value="manual">
+          <span class="opt-dot"></span> Manual (admin escolhe)
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'player_month')">
+          <input type="radio" name="player_month" value="automatico">
+          <span class="opt-dot"></span> Automático (por estatísticas/atividade)
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'player_month')">
+          <input type="radio" name="player_month" value="votacao">
+          <span class="opt-dot"></span> Votação pela comunidade
+        </label>
+      </div>
+    </div>
+    <div class="card">
+      <label>Histórico do chat deve ser mantido por quanto tempo? <span class="required">*</span></label>
+      <div class="options-grid">
+        <label class="opt-label" onclick="selectOpt(event,this,'chat_hist')">
+          <input type="radio" name="chat_hist" value="sempre">
+          <span class="opt-dot"></span> Para sempre
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'chat_hist')">
+          <input type="radio" name="chat_hist" value="90dias">
+          <span class="opt-dot"></span> 90 dias
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'chat_hist')">
+          <input type="radio" name="chat_hist" value="30dias">
+          <span class="opt-dot"></span> 30 dias
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'chat_hist')">
+          <input type="radio" name="chat_hist" value="indefinido">
+          <span class="opt-dot"></span> Não sei ainda
+        </label>
+      </div>
+    </div>
+    <div class="card">
+      <label>Já tem textos e imagens prontos para o app?</label>
+      <p class="hint">About Us, FAQ, telas de boas-vindas etc.</p>
+      <div class="options-grid cols-1">
+        <label class="opt-label" onclick="selectOpt(event,this,'conteudo')">
+          <input type="radio" name="conteudo" value="sim">
+          <span class="opt-dot"></span> Sim, tenho tudo pronto
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'conteudo')">
+          <input type="radio" name="conteudo" value="parcial">
+          <span class="opt-dot"></span> Tenho parte, o restante vou enviar depois
+        </label>
+        <label class="opt-label" onclick="selectOpt(event,this,'conteudo')">
+          <input type="radio" name="conteudo" value="nao">
+          <span class="opt-dot"></span> Ainda não tenho nada
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="submit-wrap">
+    <button class="btn-submit" onclick="submitForm()">Enviar Respostas →</button>
+  </div>
+
+</div>
+
+<!-- SUCCESS -->
+<div class="success-screen" id="successScreen">
+  <div class="success-icon">✓</div>
+  <h2>Recebido!</h2>
+  <p>Suas respostas foram enviadas com sucesso.<br>Em breve entraremos em contato para dar início ao projeto.</p>
+</div>
+
+<script>
+  function selectOpt(e, el, name) {
+    if (e) e.preventDefault();
+    document.querySelectorAll(`[name="${name}"]`).forEach(inp => {
+      inp.closest('.opt-label').classList.remove('selected');
+      inp.checked = false;
+    });
+    const radio = el.querySelector('input[type="radio"]');
+    if (radio) radio.checked = true;
+    el.classList.add('selected');
+    updateProgress();
+  }
+
+  function toggleOpt(e, el) {
+    e.preventDefault();
+    const cb = el.querySelector('input[type="checkbox"]');
+    cb.checked = !cb.checked;
+    el.classList.toggle('selected', cb.checked);
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const sections = 6;
+    const radios = ['mercado','idioma','auth','idade','criar_jogo','fee','join_pay','membership_pay','player_month','chat_hist','conteudo','prototipo','contato'];
+    let answered = 0;
+    const sectionMap = {
+      1: ['nome','email'],
+      2: ['mercado'],
+      3: ['auth','idade'],
+      4: ['criar_jogo','fee'],
+      5: ['join_pay','membership_pay'],
+      6: ['player_month','chat_hist','conteudo']
+    };
+    let filledSections = 0;
+    for (let s = 1; s <= 6; s++) {
+      const fields = sectionMap[s];
+      const done = fields.some(f => {
+        const inp = document.querySelector(`[name="${f}"]`);
+        if (!inp) return false;
+        if (inp.type === 'text' || inp.type === 'email') return inp.value.trim() !== '';
+        return document.querySelector(`.opt-label.selected [name="${f}"]`) !== null ||
+               document.querySelector(`[name="${f}"]:checked`) !== null;
+      });
+      if (done) filledSections++;
+    }
+    const pct = Math.round((filledSections / sections) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = filledSections + ' de ' + sections + ' seções';
+    document.getElementById('progressPct').textContent = pct + '%';
+  }
+
+  document.querySelectorAll('input[type="text"], input[type="email"], textarea').forEach(el => {
+    el.addEventListener('input', updateProgress);
+  });
+
+  function getVal(name) {
+    const checked = document.querySelector(`[name="${name}"]:checked`);
+    if (checked) return checked.value;
+    const text = document.querySelector(`input[name="${name}"], textarea[name="${name}"]`);
+    if (text) return text.value.trim();
+    return '—';
+  }
+
+  function getChecks(name) {
+    const all = document.querySelectorAll(`[name="${name}"]:checked`);
+    if (all.length === 0) return '—';
+    return Array.from(all).map(c => c.value).join(', ');
+  }
+
+  function submitForm() {
+    const nomeVal = document.querySelector('[name="nome"]').value.trim();
+    const emailVal = document.querySelector('[name="email"]').value.trim();
+    if (!nomeVal || !emailVal) {
+      alert('Por favor, preencha nome e e-mail.');
+      return;
+    }
+
+    const msg = `⚽ *SPORTS MATE — Respostas do Cliente*
+
+*👤 IDENTIFICAÇÃO*
+Nome: ${getVal('nome')}
+E-mail: ${getVal('email')}
+Telefone: ${getVal('telefone') || '—'}
+Empresa: ${getVal('empresa') || '—'}
+
+*🌍 MERCADO*
+País de lançamento: ${getVal('mercado')}
+
+*🔐 AUTENTICAÇÃO*
+Métodos de login: ${getChecks('auth')}
+Idade mínima: ${getVal('idade')}
+
+*⚽ JOGOS & EVENTOS*
+Quem cria jogos/eventos: ${getVal('criar_jogo')}
+Modelo do fee: ${getVal('fee')}
+
+*💳 PAGAMENTOS & MEMBERSHIP*
+Join & Pay no lançamento: ${getVal('join_pay')}
+Gateway preferido: ${getVal('gateway') || '—'}
+Pagamento do plano: ${getVal('membership_pay')}
+Restrições do plano gratuito: ${getVal('free_limits') || '—'}
+
+*💬 CONTEÚDO & CHAT*
+Player of the Month: ${getVal('player_month')}
+Histórico do chat: ${getVal('chat_hist')}
+Conteúdo (textos/imagens): ${getVal('conteudo')}
+
+`;
+
+    const encoded = encodeURIComponent(msg);
+    const phone = '5517981103858';
+    const waUrl = `https://wa.me/${phone}?text=${encoded}`;
+
+    // Create a direct link and click it
+    const a = document.createElement('a');
+    a.href = waUrl;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    document.getElementById('formContainer').style.display = 'none';
+    document.getElementById('successScreen').classList.add('visible');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
